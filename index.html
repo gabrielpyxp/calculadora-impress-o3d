@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Preço - Impressão 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">3D</div>
+      <div>
+        <h1>Calculadora de Preço — Impressão 3D</h1>
+        <p class="lead">Neptune 4 Max — calcule custos por peça (filamento + energia) e aplique margens.</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Parâmetros da impressão</h3>
+
+        <label>Preço do filamento (R$ / kg)</label>
+        <input id="filamentPrice" type="number" step="0.01" min="0" value="100">
+
+        <div class="row">
+          <div class="col">
+            <label>Tarifa de energia (R$/kWh)</label>
+            <input id="tariff" type="number" step="0.001" min="0" value="0.725">
+          </div>
+          <div class="col">
+            <label>Consumo médio (W)</label>
+            <input id="powerW" type="number" step="1" min="0" value="350">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Peso da peça (g)</label>
+            <input id="weight" type="number" step="1" min="0" value="200">
+          </div>
+          <div class="col">
+            <label>Tempo de impressão (h)</label>
+            <input id="hours" type="number" step="0.1" min="0" value="5">
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button id="calcBtn" class="btn">Calcular</button>
+          <button id="resetBtn" class="copy">Limpar</button>
+          <button id="downloadCsv" class="copy">Exportar CSV</button>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <div class="card">
+          <h3>Resultados</h3>
+          <div class="results" id="results">
+            <div class="result"><div class="small">Custo Filamento</div><div id="resFilament" class="big">R$ 0,00</div></div>
+            <div class="result"><div class="small">Custo Energia</div><div id="resEnergy" class="big">R$ 0,00</div></div>
+            <div class="result"><div class="small">Custo Total</div><div id="resTotal" class="big">R$ 0,00</div></div>
+            <div class="result"><div class="small">Preço com 500% (x6)</div><div id="res500p" class="big">R$ 0,00</div></div>
+            <div class="result"><div class="small">Energia (kWh)</div><div id="resKwh" class="big">0,000 kWh</div></div>
+          </div>
+          <footer>
+            <div class="help">Última atualização automática</div>
+            <button id="copyBtn" class="copy">Copiar valores</button>
+          </footer>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
